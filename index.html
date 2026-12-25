@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>雪夜邮局</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#a64035,#501018);color:#fff4d8;font:17px Georgia,"Songti SC",serif;text-align:center;min-height:100dvh}
+main{width:min(92vw,420px);margin:auto;padding:5vh 0}h1{letter-spacing:.18em;font-weight:400;margin:12px}small{letter-spacing:.25em;color:#efd39c}
+button,textarea,input,select{font:inherit;color:#752425;border:0;background:#fffaea;border-radius:16px;padding:12px;cursor:pointer}
+button{margin:6px;box-shadow:0 3px 10px #39000933}button.primary{background:#80242b;color:#fff3cf;border:2px solid #dab777;border-radius:40px;padding:12px 32px}
+section{background:linear-gradient(135deg,#fffdf3,#f5e6cc);color:#58372b;border-radius:26px;padding:22px;margin:24px auto;box-shadow:0 12px 40px #32000866;outline:1px solid #c99f62;outline-offset:-8px}
+.art{background:url(post.png) 0 0/200% 200%;aspect-ratio:1;width:100%;margin:auto}
+#choices{display:grid;grid-template-columns:1fr 1fr}#choices button{padding:8px 4px;background:transparent;box-shadow:none;border:1px solid transparent}#choices .selected{border-color:#b47947;background:#fff9eb}
+textarea,input{width:100%;margin:6px auto;border:1px solid #ddc494}textarea{height:130px;resize:none}select{padding:5px;background:transparent;color:inherit}
+video,#stage,#snow{position:fixed;inset:0;width:100%;height:100%;object-fit:cover}#stage{background:radial-gradient(#a15344,#512029);overflow:hidden}
+#sprite{position:absolute;width:min(58vw,35vh);left:50%;top:52%;transform:translate(-50%,-50%);filter:drop-shadow(0 8px 5px #381b1844);transition:top .12s,left .12s}
+#gift{position:absolute;right:-5%;bottom:0;font-size:clamp(40px,12vw,80px);transition:.6s}
+#hint,#tap,#back{position:absolute;left:50%;transform:translateX(-50%);margin:0;width:max-content;max-width:94vw}
+#hint{top:12%;background:#25191ac9;padding:12px 18px;border-radius:30px}#tap{bottom:10%}#back{top:3%;left:12%;font-size:14px;padding:6px}
+#letter{position:absolute;left:50%;top:50%;width:min(88vw,410px);margin:0;transform:translate(-50%,-50%);animation:open .8s ease-out;max-height:75vh;overflow:auto}
+@keyframes open{from{transform:translate(-50%,-50%) scaleY(.03)}}#body{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9;text-align:left;padding:8px}
+#snow i{position:absolute;top:-10%;animation:fall linear infinite;color:#fff9e6;text-shadow:0 0 8px #ffd86c}@keyframes fall{to{transform:translate(30px,115vh) rotate(200deg)}}#snow{pointer-events:none}
+</style>
+<main id="home"><small>✦ &nbsp; CHRISTMAS POST &nbsp; ✦</small><h1 id="title"></h1>
+<select id="lang"><option>简体中文</option><option>繁體中文</option><option>English</option></select>
+<section id="editor"><div id="label"></div><div id="choices"></div>
+<input id="to" maxlength="30"><textarea id="msg" maxlength="300"></textarea><input id="from" maxlength="30">
+<button class="primary" id="share"></button><input id="link" readonly hidden><div id="status"></div></section>
+<section id="intro" hidden><div id="cover" class="art" style="width:70%"></div><h2 id="greet"></h2><button id="start" class="primary"></button><button id="demo"></button><p id="notice"></p></section>
+<button id="preview"></button></main>
+<div id="stage" hidden><video id="camera" muted playsinline hidden></video><div id="snow"></div><div id="sprite"><div class="art" id="actor"></div><div id="gift"></div></div>
+<div id="hint"></div><button id="back">‹</button><button id="tap"></button>
+<section id="letter" hidden><small style="color:#a87d40">✦ MERRY CHRISTMAS ✦</small><h2 id="recipient"></h2><div id="body"></div><p id="signature"></p><button class="primary" id="again"></button></section></div>
+<script type="module" src="card.js"></script></html>
